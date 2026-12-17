@@ -1,0 +1,2313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Physical Features of India — Interactive Geography Exhibition Guide covering The Himalayas, Deccan Plateau, Northern Plains, Thar Desert, and Hindu Kush Mountains.">
+  <meta name="theme-color" content="#101b2b">
+  <title>Physical Features of India | Geography Exhibition Guide</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+  <style>
+    :root {
+      --navy: #101b2b;
+      --navy-light: #1c2c41;
+      --cream: #f7f0e3;
+      --paper: #fffefa;
+      --saffron: #e5a04b;
+      --gold: #d9b875;
+      --royal-red: #8f2f24;
+      --marigold: #e3ad42;
+      --turquoise: #176d70;
+      --text: #263344;
+      --muted: #66717e;
+      --white: #ffffff;
+      --border: rgba(16, 27, 43, 0.12);
+      --shadow: 0 18px 55px rgba(16, 27, 43, 0.09);
+      --radius: 20px;
+      --content-width: 1160px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 108px;
+    }
+
+    /* TARGET HIGHLIGHT ANIMATION WHEN JUMPING VIA HYPERLINK OR QR SCAN */
+    :target,
+    .qr-spotlight {
+      animation: targetGlow 2.4s ease-out;
+      box-shadow: 0 0 0 4px rgba(229, 160, 75, 0.85), 0 18px 55px rgba(16, 27, 43, 0.18) !important;
+      background-color: rgba(229, 160, 75, 0.12) !important;
+    }
+
+    .dark-section :target,
+    .dark-section .qr-spotlight {
+      background-color: rgba(229, 160, 75, 0.2) !important;
+    }
+
+    @keyframes targetGlow {
+      0% {
+        box-shadow: 0 0 0 6px rgba(229, 160, 75, 0.95), 0 18px 55px rgba(16, 27, 43, 0.22);
+      }
+      100% {
+        box-shadow: 0 0 0 4px rgba(229, 160, 75, 0.85), 0 18px 55px rgba(16, 27, 43, 0.18);
+      }
+    }
+
+    /* PARENT QR SCAN SPOTLIGHT BANNER */
+    .scan-banner {
+      position: fixed;
+      top: 76px;
+      left: 0;
+      right: 0;
+      z-index: 950;
+      background: linear-gradient(90deg, #54251f, #8f2f24 50%, #176d70);
+      color: #fff9ed;
+      border-bottom: 2px solid var(--saffron);
+      padding: 10px 0;
+      box-shadow: 0 10px 28px rgba(16, 27, 43, 0.25);
+      transform: translateY(-130%);
+      transition: transform 0.35s cubic-bezier(.2, .75, .2, 1);
+    }
+
+    .scan-banner.active {
+      transform: translateY(0);
+    }
+
+    .scan-banner-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 0.85rem;
+    }
+
+    .scan-banner-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+    }
+
+    .scan-pill {
+      background: var(--saffron);
+      color: var(--navy);
+      padding: 2px 9px;
+      border-radius: 20px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .scan-banner-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .scan-btn {
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: #fff9ed;
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .scan-btn:hover {
+      background: var(--saffron);
+      color: var(--navy);
+    }
+
+    /* ONE-CLICK COPY LINK BUTTON FOR EXHIBITION QR SETUP */
+    .copy-link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-left: 8px;
+      padding: 2px 9px;
+      border-radius: 20px;
+      border: 1px solid rgba(23, 109, 112, 0.3);
+      background: rgba(23, 109, 112, 0.08);
+      color: var(--turquoise);
+      font-family: "DM Sans", sans-serif;
+      font-size: 0.72rem;
+      font-weight: 800;
+      cursor: pointer;
+      vertical-align: middle;
+      transition: all 0.2s;
+    }
+
+    .copy-link-btn:hover {
+      background: var(--turquoise);
+      color: white;
+    }
+
+    .dark-section .copy-link-btn {
+      border-color: rgba(229, 160, 75, 0.4);
+      background: rgba(229, 160, 75, 0.14);
+      color: #ffe2a2;
+    }
+
+    .dark-section .copy-link-btn:hover {
+      background: var(--saffron);
+      color: var(--navy);
+    }
+
+    /* TOAST NOTIFICATION */
+    .copy-toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: var(--navy);
+      color: #ffe2a2;
+      border: 1px solid var(--saffron);
+      padding: 11px 20px;
+      border-radius: 30px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.3);
+      z-index: 1200;
+      opacity: 0;
+      transition: all 0.3s ease;
+      pointer-events: none;
+    }
+
+    .copy-toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    /* EXHIBITION QR CODE GENERATOR SECTION */
+    @keyframes qrScan { 0% { top: 8%; } 50% { top: 88%; } 100% { top: 8%; } }
+    @keyframes slowTurn { to { transform: rotate(360deg); } }
+
+    .exhibition-qr-section {
+      padding: 95px 0;
+      color: #fff5df;
+      background: linear-gradient(135deg, #54251f, #842f25 48%, #183f43);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .exhibition-qr-section::before,
+    .exhibition-qr-section::after {
+      content: "✥";
+      position: absolute;
+      color: rgba(245, 201, 111, .11);
+      font-size: 18rem;
+      line-height: 1;
+      animation: slowTurn 90s linear infinite;
+      pointer-events: none;
+    }
+
+    .exhibition-qr-section::before { top: -70px; left: -50px; }
+    .exhibition-qr-section::after { bottom: -100px; right: -45px; animation-direction: reverse; }
+
+    .qr-layout {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap: 44px;
+      align-items: center;
+    }
+
+    .qr-kicker {
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      font-size: .75rem;
+      font-weight: 800;
+      color: #f3ca79;
+    }
+
+    .qr-copy h2 {
+      font: 700 clamp(2.1rem, 4.5vw, 3.3rem)/1.12 "Playfair Display", serif;
+      color: #ffe2a2;
+      margin: 14px 0 16px;
+    }
+
+    .qr-copy p {
+      color: rgba(255, 245, 223, .86);
+      max-width: 560px;
+      margin-bottom: 18px;
+    }
+
+    .qr-steps {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 16px;
+      font-size: .9rem;
+      color: rgba(255, 245, 223, .9);
+    }
+
+    .qr-steps li strong {
+      color: #f3ca79;
+    }
+
+    .qr-panel {
+      background: #fff9ed;
+      color: #39251c;
+      border: 5px double #c28b38;
+      border-radius: 24px;
+      padding: 26px;
+      max-width: 450px;
+      width: 100%;
+      justify-self: center;
+      text-align: center;
+      box-shadow: 0 25px 70px rgba(0, 0, 0, .28);
+      position: relative;
+    }
+
+    .qr-panel::before {
+      content: "✦  EXHIBITION QR GENERATOR  ✦";
+      display: block;
+      color: #8f2f24;
+      font-weight: 900;
+      letter-spacing: 2px;
+      font-size: .76rem;
+      margin-bottom: 14px;
+    }
+
+    .qr-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 16px;
+      text-align: left;
+    }
+
+    .qr-controls label {
+      font-size: .74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .8px;
+      color: #702d24;
+    }
+
+    .qr-controls select,
+    .qr-controls input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #d6c5a6;
+      border-radius: 10px;
+      font: inherit;
+      font-size: .85rem;
+      color: #263344;
+      background: white;
+    }
+
+    .qr-frame {
+      position: relative;
+      display: grid;
+      place-items: center;
+      width: 230px;
+      max-width: 100%;
+      aspect-ratio: 1;
+      margin: 0 auto 14px;
+      padding: 12px;
+      background: #fff;
+      border: 3px solid #d3a04a;
+      border-radius: 15px;
+      overflow: hidden;
+    }
+
+    #topicQrBox {
+      position: relative;
+      z-index: 1;
+      line-height: 0;
+    }
+
+    .qr-frame canvas,
+    .qr-frame img {
+      max-width: 100%;
+      height: auto !important;
+      margin: auto;
+    }
+
+    .qr-scanline {
+      position: absolute;
+      z-index: 2;
+      left: 8%;
+      right: 8%;
+      height: 2px;
+      top: 8%;
+      background: linear-gradient(90deg, transparent, #e0a83d, #fff1b9, #e0a83d, transparent);
+      box-shadow: 0 0 12px #e0a83d;
+      animation: qrScan 3.8s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    .qr-caption {
+      font: 700 1.05rem "Playfair Display", serif;
+      color: #702d24;
+      margin-bottom: 4px;
+    }
+
+    .qr-url-preview {
+      font-size: .74rem;
+      color: #66717e;
+      word-break: break-all;
+      background: #f4ece0;
+      padding: 7px 10px;
+      border-radius: 8px;
+      margin-bottom: 12px;
+      border: 1px solid #e2d1b5;
+    }
+
+    .qr-btn-row {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .qr-action-btn {
+      border: 0;
+      border-radius: 10px;
+      padding: 10px 14px;
+      background: #8f2f24;
+      color: white;
+      font-size: .8rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform .2s, background .2s;
+    }
+
+    .qr-action-btn:hover {
+      transform: translateY(-2px);
+      background: #61251f;
+    }
+
+    .qr-action-btn.secondary {
+      background: #176d70;
+    }
+
+    .qr-action-btn.secondary:hover {
+      background: #104f52;
+    }
+
+    @media (max-width: 820px) {
+      .qr-layout {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+    }
+
+    body {
+      font-family: "DM Sans", sans-serif;
+      background-color: var(--cream);
+      background-image:
+        radial-gradient(ellipse at 12% 18%, rgba(227,173,66,.10), transparent 30%),
+        radial-gradient(ellipse at 88% 62%, rgba(143,47,36,.07), transparent 28%),
+        repeating-linear-gradient(135deg, rgba(143,47,36,.018) 0 2px, transparent 2px 18px);
+      background-attachment: fixed;
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    img {
+      display: block;
+      width: 100%;
+      object-fit: cover;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(var(--content-width), calc(100% - 44px));
+      margin-inline: auto;
+    }
+
+    .section {
+      padding: 95px 0;
+      position: relative;
+    }
+
+    .section::before {
+      content: "✦  ❋  ✦";
+      position: absolute;
+      top: 26px;
+      right: 5%;
+      color: rgba(143,47,36,.17);
+      letter-spacing: 12px;
+      font-size: 1.1rem;
+      pointer-events: none;
+    }
+
+    .section-heading {
+      max-width: 720px;
+      margin-bottom: 42px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--royal-red);
+      font-size: .76rem;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 27px;
+      height: 2px;
+      background: linear-gradient(90deg, var(--royal-red), var(--marigold));
+    }
+
+    .section-heading h2 {
+      color: var(--navy);
+      font-family: "Playfair Display", serif;
+      font-size: clamp(2.1rem, 4.5vw, 3.3rem);
+      line-height: 1.13;
+      margin: 14px 0;
+    }
+
+    .heading-anchor {
+      color: inherit;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      transition: color .2s;
+    }
+
+    .heading-anchor:hover {
+      color: var(--royal-red);
+    }
+
+    .dark-section .heading-anchor:hover {
+      color: var(--saffron);
+    }
+
+    .anchor-hash {
+      font-family: "DM Sans", sans-serif;
+      font-size: 0.55em;
+      font-weight: 800;
+      color: var(--saffron);
+      opacity: 0.65;
+      transition: opacity .2s, transform .2s;
+    }
+
+    .heading-anchor:hover .anchor-hash {
+      opacity: 1;
+      transform: translateX(2px);
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      max-width: 650px;
+    }
+
+    /* INTERACTIVE TOPIC & SUBTOPIC DIRECTORY */
+    .directory-section {
+      padding: 65px 0 30px;
+      background: var(--cream);
+    }
+
+    .directory-box {
+      background: var(--paper);
+      border: 1px solid rgba(143, 47, 36, 0.22);
+      border-top: 4px solid var(--saffron);
+      border-radius: var(--radius);
+      padding: 32px;
+      box-shadow: var(--shadow);
+    }
+
+    .directory-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 26px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .directory-header h2 {
+      font-family: "Playfair Display", serif;
+      color: var(--navy);
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      margin-top: 6px;
+    }
+
+    .directory-header p {
+      color: var(--muted);
+      font-size: .88rem;
+      max-width: 460px;
+    }
+
+    .directory-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .dir-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 20px;
+      transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+    }
+
+    .dir-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--saffron);
+      box-shadow: 0 14px 30px rgba(16, 27, 43, 0.08);
+    }
+
+    .dir-main-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: "Playfair Display", serif;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--navy);
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+      border-bottom: 1px dashed rgba(16, 27, 43, 0.15);
+      transition: color .2s;
+    }
+
+    .dir-main-link:hover {
+      color: var(--royal-red);
+    }
+
+    .dir-main-link span {
+      color: var(--saffron);
+      font-family: "DM Sans", sans-serif;
+      font-size: .95rem;
+    }
+
+    .dir-sublist {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .dir-sublist a {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 7px;
+      font-size: .84rem;
+      font-weight: 600;
+      color: var(--text);
+      transition: color .2s, transform .2s;
+    }
+
+    .dir-sublist a::before {
+      content: "→";
+      color: var(--royal-red);
+      font-size: .78rem;
+      font-weight: 800;
+    }
+
+    .dir-sublist a:hover {
+      color: var(--royal-red);
+      transform: translateX(3px);
+    }
+
+    .dir-nested {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding-left: 18px;
+      margin-top: 2px;
+    }
+
+    .dir-nested a {
+      font-size: .75rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 20px;
+      background: #f7f0e3;
+      color: var(--navy);
+      border: 1px solid #e2d1b5;
+    }
+
+    .dir-nested a::before {
+      content: none;
+    }
+
+    .dir-nested a:hover {
+      background: var(--saffron);
+      color: var(--navy);
+      transform: none;
+    }
+
+    .dir-group-label {
+      font-size: .72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--royal-red);
+      margin-top: 8px;
+      margin-bottom: 2px;
+    }
+
+    .wiki-badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: .72rem;
+      font-weight: 800;
+      color: var(--royal-red);
+      background: rgba(143, 47, 36, 0.08);
+      border: 1px solid rgba(143, 47, 36, 0.22);
+      padding: 1px 7px;
+      border-radius: 12px;
+      margin-left: 6px;
+      vertical-align: middle;
+      transition: background .2s, color .2s;
+    }
+
+    .wiki-badge:hover {
+      background: var(--royal-red);
+      color: #ffffff;
+    }
+
+    .dark-section .wiki-badge {
+      color: #ffe2a2;
+      background: rgba(229, 160, 75, 0.16);
+      border-color: rgba(229, 160, 75, 0.35);
+    }
+
+    .dark-section .wiki-badge:hover {
+      background: var(--saffron);
+      color: var(--navy);
+    }
+
+    /* EXTERNAL & SUBTOPIC REFERENCE LINKS */
+    .ext-ref-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .ext-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: .8rem;
+      font-weight: 800;
+      color: var(--royal-red);
+      background: rgba(143, 47, 36, 0.07);
+      border: 1px solid rgba(143, 47, 36, 0.2);
+      padding: 6px 13px;
+      border-radius: 30px;
+      transition: background .2s, color .2s, transform .2s;
+    }
+
+    .ext-link:hover {
+      background: var(--royal-red);
+      color: white;
+      transform: translateY(-2px);
+    }
+
+    .dark-section .ext-link {
+      color: #ffe2a2;
+      background: rgba(229, 160, 75, 0.14);
+      border-color: rgba(229, 160, 75, 0.35);
+    }
+
+    .dark-section .ext-link:hover {
+      background: var(--saffron);
+      color: var(--navy);
+    }
+
+    .subtopic-item {
+      scroll-margin-top: 105px;
+      border-radius: 10px;
+      padding: 4px 6px;
+      margin-left: -6px;
+      transition: background .3s;
+    }
+
+    .subtopic-link {
+      color: inherit;
+      text-decoration: underline;
+      text-decoration-color: rgba(229, 160, 75, 0.65);
+      text-underline-offset: 4px;
+      transition: color .2s, text-decoration-color .2s;
+    }
+
+    .subtopic-link:hover {
+      color: var(--royal-red);
+      text-decoration-color: var(--royal-red);
+    }
+
+    .dark-section .subtopic-link:hover {
+      color: var(--saffron);
+      text-decoration-color: var(--saffron);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 24px;
+      border-radius: 40px;
+      font-weight: 800;
+      font-size: .9rem;
+      border: 1px solid transparent;
+      transition: transform .2s, background .2s;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #f1cf83, #d99a37);
+      color: #3b2414;
+    }
+
+    .btn-outline {
+      border-color: rgba(255,255,255,.5);
+      color: white;
+      background: rgba(255,255,255,.06);
+    }
+
+    /* NAVIGATION */
+    .navbar {
+      position: fixed;
+      inset: 0 0 auto;
+      z-index: 1000;
+      background: rgba(16, 27, 43, .95);
+      backdrop-filter: blur(16px);
+      border-bottom: 2px solid rgba(227,173,66,.65);
+    }
+
+    .nav-inner {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      color: white;
+      font-family: "Playfair Display", serif;
+      font-size: 1.45rem;
+      font-weight: 800;
+      letter-spacing: .5px;
+      white-space: nowrap;
+    }
+
+    .brand span {
+      color: var(--saffron);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .nav-links a {
+      color: rgba(255,255,255,.8);
+      font-size: .82rem;
+      font-weight: 700;
+      transition: color .2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--saffron);
+    }
+
+    .nav-links .nav-cta {
+      background: linear-gradient(135deg, #f2d28a, #d89a36);
+      color: #3b2414;
+      padding: 10px 17px;
+      border-radius: 30px;
+    }
+
+    .menu-toggle {
+      display: none;
+      color: white;
+      background: transparent;
+      border: 0;
+      font-size: 1.7rem;
+      cursor: pointer;
+    }
+
+    /* HERO */
+    .hero {
+      min-height: 680px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      isolation: isolate;
+      color: white;
+      background: radial-gradient(circle at 75% 30%, #6e312d, #301c2a 55%, #141c2c);
+      padding: 140px 0 105px;
+    }
+
+    .hero-image {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: .42;
+      z-index: -3;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      background:
+        linear-gradient(90deg, rgba(16,27,43,.92), rgba(28,17,30,.68) 60%, rgba(28,17,30,.35)),
+        linear-gradient(135deg, rgba(93,31,24,.25), transparent 50%, rgba(218,160,62,.15));
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 780px;
+    }
+
+    .hero .eyebrow {
+      color: #f0b765;
+    }
+
+    .hero h1 {
+      font-family: "Playfair Display", serif;
+      font-size: clamp(3rem, 7.5vw, 5.5rem);
+      line-height: 1.03;
+      letter-spacing: -1.5px;
+      margin: 22px 0;
+    }
+
+    .hero h1 span {
+      color: var(--saffron);
+    }
+
+    .hero-description {
+      max-width: 610px;
+      color: rgba(255,255,255,.85);
+      font-size: 1.06rem;
+      margin-bottom: 32px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 13px;
+    }
+
+    /* QUICK STATS BAR */
+    .quick-facts {
+      background: var(--navy);
+      color: white;
+      padding: 28px 0;
+    }
+
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .quick-stat {
+      text-align: center;
+      padding: 10px;
+      border-right: 1px solid rgba(255,255,255,.13);
+    }
+
+    .quick-stat:last-child {
+      border-right: 0;
+    }
+
+    .quick-stat strong {
+      display: block;
+      color: var(--saffron);
+      font-family: "Playfair Display", serif;
+      font-size: 1.85rem;
+    }
+
+    .quick-stat span {
+      color: rgba(255,255,255,.72);
+      font-size: .78rem;
+    }
+
+    /* DIVISION GALLERY & CARDS */
+    .paper-bg {
+      background: var(--paper);
+    }
+
+    .photo-trio {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-bottom: 36px;
+    }
+
+    .photo-card {
+      height: 220px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: 0 10px 28px rgba(16,27,43,.07);
+      position: relative;
+      background: #1c2c41;
+    }
+
+    .photo-card img {
+      height: 100%;
+      transition: transform .5s ease;
+    }
+
+    .photo-card:hover img {
+      transform: scale(1.06);
+    }
+
+    .photo-card span {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 28px 14px 12px;
+      color: white;
+      font-size: .8rem;
+      font-weight: 700;
+      background: linear-gradient(transparent, rgba(16,27,43,.85));
+    }
+
+    .notes-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .note-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px;
+      box-shadow: 0 10px 35px rgba(16,27,43,.04);
+      transition: transform .3s ease, box-shadow .3s ease;
+    }
+
+    .note-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 22px 48px rgba(91,48,27,.12);
+    }
+
+    .card-tag {
+      display: inline-block;
+      color: var(--royal-red);
+      font-size: .74rem;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .note-card h3 {
+      font-family: "Playfair Display", serif;
+      color: var(--navy);
+      font-size: 1.45rem;
+      margin-bottom: 14px;
+    }
+
+    .note-list {
+      padding-left: 20px;
+      color: var(--text);
+      font-size: .94rem;
+    }
+
+    .note-list li {
+      margin-bottom: 8px;
+    }
+
+    .note-list strong {
+      color: var(--navy);
+    }
+
+    .bullet-list {
+      list-style: none;
+      padding-left: 0;
+      margin-top: 6px;
+    }
+
+    .bullet-list li {
+      position: relative;
+      padding-left: 18px;
+      margin-bottom: 7px;
+      font-size: .93rem;
+    }
+
+    .bullet-list li::before {
+      content: "✦";
+      position: absolute;
+      left: 0;
+      color: var(--saffron);
+      font-size: .75rem;
+      top: 2px;
+    }
+
+    .callout-box {
+      border-left: 4px solid var(--saffron);
+      background: rgba(229,160,75,.12);
+      padding: 16px 20px;
+      border-radius: 0 14px 14px 0;
+      margin-top: 22px;
+      color: var(--navy);
+      font-size: .93rem;
+    }
+
+    .callout-box strong {
+      color: var(--royal-red);
+    }
+
+    /* DARK SECTION (DECCAN PLATEAU) */
+    .dark-section {
+      background: var(--navy);
+      color: white;
+    }
+
+    .dark-section .eyebrow {
+      color: #f0b765;
+    }
+
+    .dark-section .section-heading h2 {
+      color: white;
+    }
+
+    .dark-section .section-heading p {
+      color: rgba(255,255,255,.72);
+    }
+
+    .dark-section .note-card {
+      background: rgba(255,255,255,.05);
+      border-color: rgba(255,255,255,.14);
+      color: rgba(255,255,255,.88);
+    }
+
+    .dark-section .card-tag {
+      color: var(--saffron);
+    }
+
+    .dark-section .note-card h3 {
+      color: #ffe2a2;
+    }
+
+    .dark-section .note-list strong {
+      color: white;
+    }
+
+    .dark-section .callout-box {
+      background: rgba(229,160,75,.14);
+      color: #fff5df;
+    }
+
+    .dark-section .callout-box strong {
+      color: var(--saffron);
+    }
+
+    /* TAG PILLS FOR RIVERS, CITIES & MINERALS */
+    .pill-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-top: 10px;
+    }
+
+    .pill {
+      background: #f4ece0;
+      border: 1px solid #e2d1b5;
+      color: var(--navy);
+      padding: 6px 13px;
+      border-radius: 30px;
+      font-size: .84rem;
+      font-weight: 700;
+    }
+
+    .dark-section .pill {
+      background: rgba(255,255,255,.1);
+      border-color: rgba(255,255,255,.2);
+      color: #ffe2a2;
+    }
+
+    /* FOOTER */
+    footer {
+      background: #0a1421;
+      color: white;
+      padding: 50px 0 26px;
+    }
+
+    .footer-main {
+      display: flex;
+      justify-content: space-between;
+      gap: 40px;
+      padding-bottom: 30px;
+      flex-wrap: wrap;
+    }
+
+    .footer-brand {
+      max-width: 420px;
+    }
+
+    .footer-brand h2 {
+      font-family: "Playfair Display", serif;
+      font-size: 1.7rem;
+      margin-bottom: 10px;
+    }
+
+    .footer-brand h2 span {
+      color: var(--saffron);
+    }
+
+    .footer-brand p {
+      color: rgba(255,255,255,.62);
+      font-size: .86rem;
+    }
+
+    .footer-links h3 {
+      color: var(--saffron);
+      font-size: .85rem;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .footer-links a {
+      display: block;
+      color: rgba(255,255,255,.7);
+      font-size: .85rem;
+      margin: 7px 0;
+    }
+
+    .footer-links a:hover {
+      color: var(--saffron);
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,.12);
+      padding-top: 20px;
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      flex-wrap: wrap;
+      color: rgba(255,255,255,.5);
+      font-size: .78rem;
+    }
+
+    /* BACK TO TOP */
+    .back-top {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      width: 46px;
+      height: 46px;
+      border: 0;
+      border-radius: 50%;
+      background: var(--saffron);
+      color: var(--navy);
+      font-size: 1.25rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 7px 22px rgba(0,0,0,.25);
+      z-index: 500;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .2s;
+    }
+
+    .back-top.visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    @media (max-width: 900px) {
+      .notes-grid,
+      .photo-trio,
+      .directory-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .quick-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .quick-stat:nth-child(2) {
+        border-right: 0;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .menu-toggle {
+        display: block;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 76px;
+        left: 0;
+        right: 0;
+        background: var(--navy);
+        padding: 22px 25px;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 16px;
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .section::before {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">INDIA <span>GEOGRAPHY</span></a>
+      <button class="menu-toggle" aria-label="Toggle menu" onclick="document.querySelector('.nav-links').classList.toggle('open')">☰</button>
+      <nav class="nav-links" onclick="document.querySelector('.nav-links').classList.remove('open')">
+        <a href="#directory">All Topics</a>
+        <a href="#himalayas">The Himalayas</a>
+        <a href="#deccan">Deccan Plateau</a>
+        <a href="#plains">Northern Plains</a>
+        <a href="#desert">Thar Desert</a>
+        <a href="#hindukush">Hindu Kush</a>
+        <a href="#exhibition-qr" class="nav-cta">QR Codes</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- PARENT QR SCAN SPOTLIGHT BANNER -->
+  <div class="scan-banner" id="scanBanner" role="status" aria-live="polite">
+    <div class="container scan-banner-inner">
+      <div class="scan-banner-label">
+        <span class="scan-pill">Scanned Topic</span>
+        <span id="scanBannerTitle">Viewing Section</span>
+      </div>
+      <div class="scan-banner-actions">
+        <a href="#directory" class="scan-btn">All Topics Index</a>
+        <button type="button" class="scan-btn" onclick="dismissScanBanner()">✕ Dismiss</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero" id="top">
+    <img class="hero-image" src="https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=1600&q=80" onerror="this.onerror=null;this.src='https://placehold.co/1600x900/101b2b/e5a04b?text=Physical+Features+of+India';" alt="The Himalayan Mountain Range">
+    <div class="container hero-content">
+      <div class="eyebrow">Geography Exhibition • Physiographic Divisions</div>
+      <h1>Physical Features of <span>India</span></h1>
+      <p class="hero-description">
+        An interactive guide covering India's major physiographic divisions — their geological formation, key features, river systems, landforms, and mineral wealth. Click any topic or subtopic below to jump directly to its details.
+      </p>
+      <div class="hero-actions">
+        <a href="#directory" class="btn btn-primary">Browse All Topics & Subtopics</a>
+        <a href="#himalayas" class="btn btn-outline">Start Reading Notes</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUICK FACTS BAR -->
+  <div class="quick-facts">
+    <div class="container quick-grid">
+      <a href="#himalayas-divisions" class="quick-stat">
+        <strong>3 Ranges</strong>
+        <span>Himadri, Himachal &amp; Shiwalik ↗</span>
+      </a>
+      <a href="#deccan-traps" class="quick-stat">
+        <strong>66 Million Yrs</strong>
+        <span>Deccan Trap volcanic eruptions ↗</span>
+      </a>
+      <a href="#plains-features" class="quick-stat">
+        <strong>2,400 km</strong>
+        <span>West-to-East Northern Plains span ↗</span>
+      </a>
+      <a href="#desert-features" class="quick-stat">
+        <strong>&lt; 150 mm</strong>
+        <span>Annual rainfall in Western Thar ↗</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- COMPLETE TOPIC & SUBTOPIC HYPERLINK INDEX -->
+  <section class="directory-section" id="directory">
+    <div class="container">
+      <div class="directory-box">
+        <div class="directory-header">
+          <div>
+            <div class="eyebrow">Quick Navigation Index</div>
+            <h2>Complete Topic &amp; Subtopic Directory</h2>
+          </div>
+          <p>Every single topic, subtopic, mountain range, landform, river, city, and mineral has its own dedicated clickable hyperlink.</p>
+        </div>
+
+        <div class="directory-grid">
+          <!-- 1. Himalayas Index -->
+          <div class="dir-card">
+            <a href="#himalayas" class="dir-main-link">1. The Himalayas <span>#</span></a>
+            <ul class="dir-sublist">
+              <li><a href="#himalayas-formation">A. Formation of the Himalayas</a></li>
+              <li><a href="#himalayas-divisions">B. Three Main Divisions</a></li>
+              <div class="dir-nested">
+                <a href="#himadri">Himadri (Greater)</a>
+                <a href="#himachal">Himachal (Lesser)</a>
+                <a href="#shiwalik">Shiwalik (Outer)</a>
+                <a href="#pir-panjal">Pir Panjal</a>
+                <a href="#dhauladhar">Dhauladhar</a>
+                <a href="#duns">Duns</a>
+              </div>
+              <li><a href="#himalayas-rivers">C. Himalayan Rivers</a></li>
+              <div class="dir-nested">
+                <a href="#river-ganga">Ganga</a>
+                <a href="#river-yamuna">Yamuna</a>
+                <a href="#river-indus">Indus</a>
+                <a href="#river-brahmaputra">Brahmaputra</a>
+                <a href="#river-sutlej">Sutlej</a>
+                <a href="#river-beas">Beas</a>
+                <a href="#river-ravi">Ravi</a>
+                <a href="#river-chenab">Chenab</a>
+                <a href="#gangotri">Gangotri Glacier</a>
+                <a href="#yamunotri">Yamunotri Glacier</a>
+                <a href="#tsangpo">Tsangpo</a>
+              </div>
+              <li><a href="#himalayas-cities">D. Famous Cities</a></li>
+              <div class="dir-nested">
+                <a href="#city-srinagar">Srinagar</a>
+                <a href="#city-shimla">Shimla</a>
+                <a href="#city-manali">Manali</a>
+                <a href="#city-dehradun">Dehradun</a>
+                <a href="#city-nainital">Nainital</a>
+                <a href="#city-gangtok">Gangtok</a>
+                <a href="#city-darjeeling">Darjeeling</a>
+              </div>
+              <li><a href="#himalayas-minerals">E. Minerals Found</a></li>
+              <div class="dir-nested">
+                <a href="#min-h-limestone">Limestone</a>
+                <a href="#min-h-gypsum">Gypsum</a>
+                <a href="#min-h-copper">Copper</a>
+                <a href="#min-h-lead">Lead</a>
+                <a href="#min-h-zinc">Zinc</a>
+              </div>
+            </ul>
+          </div>
+
+          <!-- 2. Deccan Plateau Index -->
+          <div class="dir-card">
+            <a href="#deccan" class="dir-main-link">2. The Deccan Plateau <span>#</span></a>
+            <ul class="dir-sublist">
+              <li><a href="#deccan-formation">A. Formation of the Deccan Plateau</a></li>
+              <div class="dir-nested">
+                <a href="#peninsular-shield">Peninsular Shield</a>
+                <a href="#deccan-traps">Deccan Traps</a>
+                <a href="#black-soil">Basalt &amp; Black Soil</a>
+              </div>
+              <li><a href="#deccan-features">B. Main Features &amp; Boundaries</a></li>
+              <div class="dir-nested">
+                <a href="#river-narmada">Narmada River</a>
+                <a href="#western-ghats">Western Ghats</a>
+                <a href="#eastern-ghats">Eastern Ghats</a>
+                <a href="#river-godavari">Godavari</a>
+                <a href="#river-krishna">Krishna</a>
+                <a href="#river-kaveri">Kaveri</a>
+              </div>
+              <li><a href="#deccan-minerals">C. Minerals Found</a></li>
+              <div class="dir-nested">
+                <a href="#min-d-iron">Iron ore</a>
+                <a href="#min-d-manganese">Manganese</a>
+                <a href="#min-d-bauxite">Bauxite</a>
+                <a href="#min-d-coal">Coal</a>
+                <a href="#min-d-mica">Mica</a>
+                <a href="#min-d-copper">Copper</a>
+                <a href="#min-d-gold">Gold</a>
+              </div>
+            </ul>
+          </div>
+
+          <!-- 3. Northern Plains Index -->
+          <div class="dir-card">
+            <a href="#plains" class="dir-main-link">3. The Northern Plains <span>#</span></a>
+            <ul class="dir-sublist">
+              <li><a href="#plains-formation">A. Formation of Northern Plains</a></li>
+              <li><a href="#plains-features">B. Main Features &amp; Sub-Divisions</a></li>
+              <div class="dir-nested">
+                <a href="#punjab-plains">Punjab Plains</a>
+                <a href="#ganga-plains">Ganga Plains</a>
+                <a href="#brahmaputra-plains">Brahmaputra Plains</a>
+              </div>
+              <li><a href="#plains-landforms">C. Four Important Landforms</a></li>
+              <div class="dir-nested">
+                <a href="#bhabar">Bhabar</a>
+                <a href="#terai">Terai</a>
+                <a href="#bhangar">Bhangar</a>
+                <a href="#khadar">Khadar</a>
+                <a href="#kankar">Kankar</a>
+              </div>
+              <li><a href="#plains-minerals">D. Minerals &amp; Resources</a></li>
+              <div class="dir-nested">
+                <a href="#min-p-sand">Sand</a>
+                <a href="#min-p-gravel">Building Stones &amp; Gravel</a>
+                <a href="#min-p-alluvial">Alluvial Deposits</a>
+              </div>
+            </ul>
+          </div>
+
+          <!-- 4. Indian Desert Index -->
+          <div class="dir-card">
+            <a href="#desert" class="dir-main-link">4. The Thar Desert <span>#</span></a>
+            <ul class="dir-sublist">
+              <li><a href="#desert-formation">A. Formation of the Thar Desert</a></li>
+              <div class="dir-nested">
+                <a href="#sand-dunes">Sand Dunes</a>
+              </div>
+              <li><a href="#desert-features">B. Main Features &amp; Irrigation</a></li>
+              <div class="dir-nested">
+                <a href="#river-luni">Luni River</a>
+                <a href="#indira-gandhi-canal">Indra Gandhi Canal</a>
+              </div>
+              <li><a href="#desert-minerals">C. Minerals Found</a></li>
+              <div class="dir-nested">
+                <a href="#min-t-gypsum">Gypsum</a>
+                <a href="#min-t-limestone">Limestone</a>
+                <a href="#min-t-lignite">Lignite</a>
+                <a href="#min-t-phosphate">Rock phosphate</a>
+                <a href="#min-t-gas">Natural gas</a>
+                <a href="#min-t-petroleum">Petroleum</a>
+                <a href="#min-t-salt">Salt</a>
+              </div>
+            </ul>
+          </div>
+
+          <!-- 5. Hindu Kush Index -->
+          <div class="dir-card">
+            <a href="#hindukush" class="dir-main-link">5. Hindu Kush Mountains <span>#</span></a>
+            <ul class="dir-sublist">
+              <li><a href="#hindukush-note">Important Note</a></li>
+              <li><a href="#hindukush-formation">A. Formation</a></li>
+              <li><a href="#hindukush-features">B. Main Features</a></li>
+            </ul>
+          </div>
+
+          <!-- External NCERT & Atlas References -->
+          <div class="dir-card">
+            <a href="#references" class="dir-main-link">External Study Links <span>↗</span></a>
+            <ul class="dir-sublist">
+              <li><a href="https://ncert.nic.in/textbook.php?iess1=2-6" target="_blank" rel="noopener noreferrer">NCERT Geography Textbook ↗</a></li>
+              <li><a href="https://en.wikipedia.org/wiki/Himalayas" target="_blank" rel="noopener noreferrer">The Himalayas — Encyclopedia ↗</a></li>
+              <li><a href="https://en.wikipedia.org/wiki/Deccan_Plateau" target="_blank" rel="noopener noreferrer">Deccan Plateau &amp; Traps ↗</a></li>
+              <li><a href="https://en.wikipedia.org/wiki/Indo-Gangetic_Plain" target="_blank" rel="noopener noreferrer">Indo-Gangetic Northern Plains ↗</a></li>
+              <li><a href="https://en.wikipedia.org/wiki/Thar_Desert" target="_blank" rel="noopener noreferrer">Thar Desert Geography ↗</a></li>
+              <li><a href="https://en.wikipedia.org/wiki/Hindu_Kush" target="_blank" rel="noopener noreferrer">Hindu Kush Mountain System ↗</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 1. THE HIMALAYAS -->
+  <section class="section paper-bg" id="himalayas">
+    <div class="container">
+      <div class="section-heading">
+        <div class="eyebrow">Division 01</div>
+        <h2><a href="#himalayas" class="heading-anchor">1. The Himalayas <span class="anchor-hash">#</span></a></h2>
+        <p>Young fold mountains stretching along India's northern border, formed by tectonic plate collision and still rising slowly today.</p>
+        <div class="ext-ref-bar">
+          <a href="#directory" class="ext-link">↑ Topic Index</a>
+          <a href="#himadri" class="ext-link">Himadri ↓</a>
+          <a href="#himachal" class="ext-link">Himachal (Lesser) ↓</a>
+          <a href="#shiwalik" class="ext-link">Shiwalik (Outer) ↓</a>
+          <a href="https://en.wikipedia.org/wiki/Himalayas" target="_blank" rel="noopener noreferrer" class="ext-link">Wikipedia: Himalayas ↗</a>
+        </div>
+      </div>
+
+      <div class="photo-trio">
+        <a href="#himadri" class="photo-card">
+          <img src="https://images.unsplash.com/photo-1585409677983-0f6c41ca9c3b?auto=format&fit=crop&w=800&q=80" onerror="this.onerror=null;this.src='https://placehold.co/800x500/1c2c41/e5a04b?text=Himadri+Range';" alt="Snow-covered Himalayan Peaks">
+          <span>Himadri — Highest Snow-Covered Peaks →</span>
+        </a>
+        <a href="#himachal" class="photo-card">
+          <img src="https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=800&q=80" onerror="this.onerror=null;this.src='https://placehold.co/800x500/1c2c41/e5a04b?text=Himachal+Range';" alt="Himachal Mountain Valley">
+          <span>Himachal — Lesser Himalayas &amp; Hill Stations →</span>
+        </a>
+        <a href="#shiwalik" class="photo-card">
+          <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=800&q=80" onerror="this.onerror=null;this.src='https://placehold.co/800x500/1c2c41/e5a04b?text=Shiwalik+Foothills';" alt="Himalayan Foothills">
+          <span>Shiwalik — Outer Himalayan Foothills →</span>
+        </a>
+      </div>
+
+      <div class="notes-grid">
+        <div class="note-card" id="himalayas-formation">
+          <div class="card-tag">Section A</div>
+          <h3><a href="#himalayas-formation" class="heading-anchor">Formation of the Himalayas <span class="anchor-hash">#</span></a></h3>
+          <ol class="note-list">
+            <li>The Himalayas were formed due to the collision of the <strong>Indian Plate</strong> with the <strong>Eurasian Plate</strong>.</li>
+            <li id="tethys-sea" class="subtopic-item">Millions of years ago, a large sea called the <a href="#tethys-sea" class="subtopic-link"><strong>Tethys Sea</strong></a> <a href="https://en.wikipedia.org/wiki/Tethys_Ocean" target="_blank" rel="noopener noreferrer" class="wiki-badge">Wiki ↗</a> existed between these landmasses.</li>
+            <li>Sediments accumulated at the bottom of this sea.</li>
+            <li>The movement of tectonic plates compressed and folded these sediments.</li>
+            <li>This folding gradually formed the Himalayan mountain ranges.</li>
+            <li>The Himalayas are <strong>young fold mountains</strong> and are still rising slowly.</li>
+          </ol>
+        </div>
+
+        <div class="note-card" id="himalayas-divisions">
+          <div class="card-tag">Section B</div>
+          <h3><a href="#himalayas-divisions" class="heading-anchor">Three Main Divisions <span class="anchor-hash">#</span></a> <button type="button" class="copy-link-btn" onclick="copyTopicLink('himalayas-divisions', 'Three Main Divisions of the Himalayas')">Copy Link</button></h3>
+          <ol class="note-list">
+            <li id="himadri" class="subtopic-item">
+              <a href="#himadri" class="subtopic-link"><strong>Himadri (Greater Himalayas):</strong></a>
+              <button type="button" class="copy-link-btn" onclick="copyTopicLink('himadri', 'Himadri (Greater Himalayas)')">Copy Link</button>
+              <a href="https://en.wikipedia.org/wiki/Great_Himalayas" target="_blank" rel="noopener noreferrer" class="wiki-badge">Wiki ↗</a>
+              <ul class="bullet-list">
+                <li>Northernmost and highest range.</li>
+                <li>Permanently snow-covered in many areas.</li>
+                <li>Contains some of the world's highest peaks.</li>
+              </ul>
+            </li>
+            <li id="himachal" class="subtopic-item">
+              <a href="#himachal" class="subtopic-link"><strong>Himachal (Lesser Himalayas):</strong></a>
+              <button type="button" class="copy-link-btn" onclick="copyTopicLink('himachal', 'Himachal (Lesser Himalayas)')">Copy Link</button>
+              <a href="https://en.wikipedia.org/wiki/Lesser_Himalayas" target="_blank" rel="noopener noreferrer" class="wiki-badge">Wiki ↗</a>
+              <ul class="bullet-list">
+                <li>Located south of <a href="#himadri" class="subtopic-link">Himadri</a>.</li>
+                <li>Contains famous hill stations.</li>
+                <li>Includes ranges such as <a href="#pir-panjal" id="pir-panjal" class="subtopic-link"><strong>Pir Panjal</strong></a> <a href="https://en.wikipedia.org/wiki/Pir_Panjal_Range" target="_blank" rel="noopener noreferrer" class="wiki-badge">Wiki ↗</a> and <a href="#dhauladhar" id="dhauladhar" class="subtopic-link"><strong>Dhauladhar</strong></a> <a href="https://en.wikipedia.org/wiki/Dhauladhar" target="_blank" rel="noopener noreferrer" class="wiki-badge">Wiki ↗</a>.</li>
+              </ul>
+            </li>
+            <li id="shiwalik" class="subtopic-item">
+              <a href="#shiwalik" class="subtopic-link"><strong>Shiwalik (Outer Himalayas):</strong></a>
+              <button type="button" class="copy-link-btn" onclick="copyTopicLink('shiwalik', 'Shiwalik (Outer Himalayas)')">Copy Link</button>
+              <a href="https://en.wikipedia.org/wiki/Sivalik_Hills" target="_blank" rel="noopener noreferrer" class="wiki-badge">Wiki ↗</a>
+              <ul class="bullet-list">
+                <li>Southernmost and lowest range.</li>
+                <li>Made mainly of loose sediments and rocks.</li>
+                <li>Contains longitudinal valleys called <a href="#duns" id="duns" class="subtopic-link"><strong>Duns</strong></a> <a href="https://en.wikipedia.org/wiki/Doon_Valley" target="_blank" rel="noopener noreferrer" class="wiki-badge">Wiki ↗</a>.</li>
+              </ul>
+            </li>
+          </ol>
+        </div>
+
+        <div class="note-card" id="himalayas-rivers">
+          <div class="card-tag">Section C</div>
+          <h3><a href="#himalayas-rivers" class="heading-anchor">Rivers Originating in the Himalayas <span class="anchor-hash">#</span></a> <button type="button" class="copy-link-btn" onclick="copyTopicLink('himalayas-rivers', 'Rivers Originating in the Himalayas')">Copy Link</button></h3>
+          <div class="pill-wrap">
+            <a id="river-ganga" href="https://en.wikipedia.org/wiki/Ganges" target="_blank" rel="noopener noreferrer" class="pill">1. Ganga ↗</a>
+            <a id="river-yamuna" href="https://en.wikipedia.org/wiki/Yamuna" target="_blank" rel="noopener noreferrer" class="pill">2. Yamuna ↗</a>
+            <a id="river-indus" href="https://en.wikipedia.org/wiki/Indus_River" target="_blank" rel="noopener noreferrer" class="pill">3. Indus ↗</a>
+            <a id="river-brahmaputra" href="https://en.wikipedia.org/wiki/Brahmaputra_River" target="_blank" rel="noopener noreferrer" class="pill">4. Brahmaputra ↗</a>
+            <a id="river-sutlej" href="https://en.wikipedia.org/wiki/Sutlej" target="_blank" rel="noopener noreferrer" class="pill">5. Sutlej ↗</a>
+            <a id="river-beas" href="https://en.wikipedia.org/wiki/Beas_River" target="_blank" rel="noopener noreferrer" class="pill">6. Beas ↗</a>
+            <a id="river-ravi" href="https://en.wikipedia.org/wiki/Ravi_River" target="_blank" rel="noopener noreferrer" class="pill">7. Ravi ↗</a>
+            <a id="river-chenab" href="https://en.wikipedia.org/wiki/Chenab_River" target="_blank" rel="noopener noreferrer" class="pill">8. Chenab ↗</a>
+          </div>
+          <div class="callout-box" id="himalayas-fun-facts">
+            <strong><a href="#himalayas-fun-facts" class="subtopic-link">Fun Facts:</a></strong><br>
+            • The <a href="#river-ganga" class="subtopic-link"><strong>Ganga</strong></a> originates from the <a id="gangotri" href="https://en.wikipedia.org/wiki/Gangotri_Glacier" target="_blank" rel="noopener noreferrer" class="subtopic-link">Gangotri Glacier ↗</a> system.<br>
+            • The <a href="#river-yamuna" class="subtopic-link"><strong>Yamuna</strong></a> originates from the <a id="yamunotri" href="https://en.wikipedia.org/wiki/Yamunotri_Glacier" target="_blank" rel="noopener noreferrer" class="subtopic-link">Yamunotri Glacier ↗</a>.<br>
+            • The <a href="#river-brahmaputra" class="subtopic-link"><strong>Brahmaputra</strong></a> is known as the <a id="tsangpo" href="https://en.wikipedia.org/wiki/Yarlung_Tsangpo" target="_blank" rel="noopener noreferrer" class="subtopic-link"><strong>Tsangpo</strong> ↗</a> in Tibet.<br>
+            • Himalayan glaciers are important sources of freshwater.
+          </div>
+        </div>
+
+        <div class="note-card" id="himalayas-cities">
+          <div class="card-tag">Sections D &amp; E</div>
+          <h3><a href="#himalayas-cities" class="heading-anchor">Famous Cities &amp; Minerals <span class="anchor-hash">#</span></a></h3>
+          <p style="font-weight:700; color:var(--navy); margin-bottom:8px;">D. Famous Cities Near the Himalayan Region:</p>
+          <ul class="bullet-list">
+            <li id="city-srinagar" class="subtopic-item"><a href="https://en.wikipedia.org/wiki/Srinagar" target="_blank" rel="noopener noreferrer" class="subtopic-link"><strong>Srinagar</strong> ↗</a> – Jammu and Kashmir</li>
+            <li id="city-shimla" class="subtopic-item"><a href="https://en.wikipedia.org/wiki/Shimla" target="_blank" rel="noopener noreferrer" class="subtopic-link"><strong>Shimla</strong> ↗</a> – Himachal Pradesh</li>
+            <li id="city-manali" class="subtopic-item"><a href="https://en.wikipedia.org/wiki/Manali,_Himachal_Pradesh" target="_blank" rel="noopener noreferrer" class="subtopic-link"><strong>Manali</strong> ↗</a> – Himachal Pradesh</li>
+            <li id="city-dehradun" class="subtopic-item"><a href="https://en.wikipedia.org/wiki/Dehradun" target="_blank" rel="noopener noreferrer" class="subtopic-link"><strong>Dehradun</strong> ↗</a> – Uttarakhand</li>
+            <li id="city-nainital" class="subtopic-item"><a href="https://en.wikipedia.org/wiki/Nainital" target="_blank" rel="noopener noreferrer" class="subtopic-link"><strong>Nainital</strong> ↗</a> – Uttarakhand</li>
+            <li id="city-gangtok" class="subtopic-item"><a href="https://en.wikipedia.org/wiki/Gangtok" target="_blank" rel="noopener noreferrer" class="subtopic-link"><strong>Gangtok</strong> ↗</a> – Sikkim</li>
+            <li id="city-darjeeling" class="subtopic-item"><a href="https://en.wikipedia.org/wiki/Darjeeling" target="_blank" rel="noopener noreferrer" class="subtopic-link"><strong>Darjeeling</strong> ↗</a> – West Bengal</li>
+          </ul>
+          <p id="himalayas-minerals" class="subtopic-item" style="font-weight:700; color:var(--navy); margin:14px 0 8px;">
+            <a href="#himalayas-minerals" class="subtopic-link">E. Minerals Found (vary across different Himalayan areas):</a>
+          </p>
+          <div class="pill-wrap">
+            <a id="min-h-limestone" href="https://en.wikipedia.org/wiki/Limestone" target="_blank" rel="noopener noreferrer" class="pill">Limestone ↗</a>
+            <a id="min-h-gypsum" href="https://en.wikipedia.org/wiki/Gypsum" target="_blank" rel="noopener noreferrer" class="pill">Gypsum ↗</a>
+            <a id="min-h-copper" href="https://en.wikipedia.org/wiki/Copper" target="_blank" rel="noopener noreferrer" class="pill">Copper ↗</a>
+            <a id="min-h-lead" href="https://en.wikipedia.org/wiki/Lead" target="_blank" rel="noopener noreferrer" class="pill">Lead ↗</a>
+            <a id="min-h-zinc" href="https://en.wikipedia.org/wiki/Zinc" target="_blank" rel="noopener noreferrer" class="pill">Zinc ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. THE DECCAN PLATEAU -->
+  <section class="section dark-section" id="deccan">
+    <div class="container">
+      <div class="section-heading">
+        <div class="eyebrow">Division 02</div>
+        <h2><a href="#deccan" class="heading-anchor">2. The Deccan Plateau <span class="anchor-hash">#</span></a></h2>
+        <p>One of India's oldest geological regions — a triangular landmass bordered by the Western and Eastern Ghats and rich in volcanic black soil and minerals.</p>
+        <div class="ext-ref-bar">
+          <a href="#directory" class="ext-link">↑ Topic Index</a>
+          <a href="#western-ghats" class="ext-link">Western Ghats ↓</a>
+          <a href="#eastern-ghats" class="ext-link">Eastern Ghats ↓</a>
+          <a href="#deccan-traps" class="ext-link">Deccan Traps ↓</a>
+          <a href="https://en.wikipedia.org/wiki/Deccan_Plateau" target="_blank" rel="noopener noreferrer" class="ext-link">Wikipedia: Deccan Plateau ↗</a>
+        </div>
+      </div>
+
+      <div class="photo-trio">
+        <a href="#western-ghats" class="photo-card">
+          <img src="https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&w=800&q=80" onerror="this.onerror=null;this.src='https://placehold.co/800x500/1c2c41/e5a04b?text=Western+Ghats';" alt="Western Ghats Escarpment">
+          <span>Western Ghats — Western Boundary →</span>
+        </a>
+        <a href="#black-soil" class="photo-card">
+          <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=800&q=80" onerror="this.onerror=null;this.src='https://placehold.co/800x500/1c2c41/e5a04b?text=Deccan+Trap+Plains';" alt="Deccan Agricultural Plains">
+          <span>Deccan Trap — Fertile Black Soil Region →</span>
+        </a>
+        <a href="#peninsular-shield" class="photo-card">
+          <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=800&q=80" onerror="this.onerror=null;this.src='https://placehold.co/800x500/1c2c41/e5a04b?text=Peninsular+Shield';" alt="Rocky Plateau Hills">
+          <span>Ancient Peninsular Shield &amp; Minerals →</span>
+        </a>
+      </div>
+
+      <div class="notes-grid">
+        <div class="note-card" id="deccan-formation">
+          <div class="card-tag">Section A</div>
+          <h3><a href="#deccan-formation" class="heading-anchor">Formation of the Deccan Plateau <span class="anchor-hash">#</span></a></h3>
+          <ol class="note-list">
+            <li>The Deccan Plateau is one of the <strong>oldest geological regions</strong> of India.</li>
+            <li id="peninsular-shield" class="subtopic-item">It is part of the ancient <a href="#peninsular-shield" class="subtopic-link"><strong>Peninsular Shield</strong></a> <a href="https://en.wikipedia.org/wiki/Indian_Shield" target="_blank" rel="noopener noreferrer" class="wiki-badge">Wiki ↗</a>.</li>
+            <li>It consists mainly of hard <strong>crystalline igneous and metamorphic rocks</strong>.</li>
+            <li>Around <strong>66 million years ago</strong>, massive volcanic eruptions occurred in the Deccan region.</li>
+            <li>These eruptions spread layers of lava over large areas.</li>
+            <li>The cooled lava formed <a href="https://en.wikipedia.org/wiki/Basalt" target="_blank" rel="noopener noreferrer" class="subtopic-link"><strong>basalt rocks</strong> ↗</a>.</li>
+            <li id="black-soil" class="subtopic-item">Weathering of basalt rocks helped form <a href="#black-soil" class="subtopic-link"><strong>black soil</strong></a> <a href="https://en.wikipedia.org/wiki/Vertisol" target="_blank" rel="noopener noreferrer" class="wiki-badge">Wiki ↗</a>.</li>
+          </ol>
+          <div class="callout-box" id="deccan-traps">
+            <strong><a href="#deccan-traps" class="subtopic-link">Fact Check:</a></strong> The <a href="https://en.wikipedia.org/wiki/Deccan_Traps" target="_blank" rel="noopener noreferrer" class="subtopic-link">Deccan Traps ↗</a> were formed by enormous volcanic lava flows around 66 million years ago!
+          </div>
+        </div>
+
+        <div class="note-card" id="deccan-features">
+          <div class="card-tag">Sections B &amp; C</div>
+          <h3><a href="#deccan-features" class="heading-anchor">Main Features &amp; Minerals <span class="anchor-hash">#</span></a></h3>
+          <ol class="note-list">
+            <li>It is located in <strong>southern India</strong>.</li>
+            <li>It has a roughly <strong>triangular shape</strong>.</li>
+            <li id="river-narmada" class="subtopic-item">It lies south of the <a href="#river-narmada" class="subtopic-link"><strong>Narmada River</strong></a> <a href="https://en.wikipedia.org/wiki/Narmada_River" target="_blank" rel="noopener noreferrer" class="wiki-badge">Wiki ↗</a>.</li>
+            <li>It is higher in the west and slopes towards the east.</li>
+            <li id="western-ghats" class="subtopic-item">The <a href="#western-ghats" class="subtopic-link"><strong>Western Ghats</strong></a> <a href="https://en.wikipedia.org/wiki/Western_Ghats" target="_blank" rel="noopener noreferrer" class="wiki-badge">Wiki ↗</a> form its western boundary.</li>
+            <li id="eastern-ghats" class="subtopic-item">The <a href="#eastern-ghats" class="subtopic-link"><strong>Eastern Ghats</strong></a> <a href="https://en.wikipedia.org/wiki/Eastern_Ghats" target="_blank" rel="noopener noreferrer" class="wiki-badge">Wiki ↗</a> form its eastern boundary.</li>
+            <li>The <a id="river-godavari" href="https://en.wikipedia.org/wiki/Godavari_River" target="_blank" rel="noopener noreferrer" class="subtopic-link"><strong>Godavari</strong> ↗</a>, <a id="river-krishna" href="https://en.wikipedia.org/wiki/Krishna_River" target="_blank" rel="noopener noreferrer" class="subtopic-link"><strong>Krishna</strong> ↗</a>, and <a id="river-kaveri" href="https://en.wikipedia.org/wiki/Kaveri" target="_blank" rel="noopener noreferrer" class="subtopic-link"><strong>Kaveri</strong> ↗</a> are important rivers.</li>
+            <li>It is rich in mineral resources.</li>
+            <li><a href="#black-soil" class="subtopic-link"><strong>Black soil</strong></a> is found in large parts of the Deccan Trap region.</li>
+            <li>Agriculture and mining are important activities.</li>
+          </ol>
+          <p id="deccan-minerals" class="subtopic-item" style="font-weight:700; color:#ffe2a2; margin:16px 0 8px;">
+            <a href="#deccan-minerals" class="subtopic-link">C. Minerals Found:</a>
+          </p>
+          <div class="pill-wrap">
+            <a id="min-d-iron" href="https://en.wikipedia.org/wiki/Iron_ore" target="_blank" rel="noopener noreferrer" class="pill">Iron ore ↗</a>
+            <a id="min-d-manganese" href="https://en.wikipedia.org/wiki/Manganese" target="_blank" rel="noopener noreferrer" class="pill">Manganese ↗</a>
+            <a id="min-d-bauxite" href="https://en.wikipedia.org/wiki/Bauxite" target="_blank" rel="noopener noreferrer" class="pill">Bauxite ↗</a>
+            <a id="min-d-coal" href="https://en.wikipedia.org/wiki/Coal" target="_blank" rel="noopener noreferrer" class="pill">Coal ↗</a>
+            <a id="min-d-mica" href="https://en.wikipedia.org/wiki/Mica" target="_blank" rel="noopener noreferrer" class="pill">Mica ↗</a>
+            <a id="min-d-copper" href="https://en.wikipedia.org/wiki/Copper" target="_blank" rel="noopener noreferrer" class="pill">Copper ↗</a>
+            <a id="min-d-gold" href="https://en.wikipedia.org/wiki/Gold" target="_blank" rel="noopener noreferrer" class="pill">Gold ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. THE NORTHERN PLAINS -->
+  <section class="section paper-bg" id="plains">
+    <div class="container">
+      <div class="section-heading">
+        <div class="eyebrow">Division 03</div>
+        <h2><a href="#plains" class="heading-anchor">3. The Northern Plains <span class="anchor-hash">#</span></a></h2>
+        <p>Formed by alluvial deposits from the Indus, Ganga, and Brahmaputra river systems — India's agricultural heartland.</p>
+        <div class="ext-ref-bar">
+          <a href="#directory" class="ext-link">↑ Topic Index</a>
+          <a href="#bhabar" class="ext-link">Bhabar ↓</a>
+          <a href="#terai" class="ext-link">Terai ↓</a>
+          <a href="#bhangar" class="ext-link">Bhangar ↓</a>
+          <a href="#khadar" class="ext-link">Khadar ↓</a>
+          <a href="https://en.wikipedia.org/wiki/Indo-Gangetic_Plain" target="_blank" rel="noopener noreferrer" class="ext-link">Wikipedia: Indo-Gangetic Plain ↗</a>
+        </div>
+      </div>
+
+      <div class="photo-trio">
+        <a href="#plains-formation" class="photo-card">
+          <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=800&q=80" onerror="this.onerror=null;this.src='https://placehold.co/800x500/1c2c41/e5a04b?text=River+Systems';" alt="River Winding Through Plains">
+          <span>Indus, Ganga &amp; Brahmaputra River Systems →</span>
+        </a>
+        <a href="#plains-features" class="photo-card">
+          <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=800&q=80" onerror="this.onerror=null;this.src='https://placehold.co/800x500/1c2c41/e5a04b?text=Alluvial+Soil';" alt="Fertile Agricultural Fields">
+          <span>Fertile Alluvial Soil &amp; Intensive Farming →</span>
+        </a>
+        <a href="#plains-landforms" class="photo-card">
+          <img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=800&q=80" onerror="this.onerror=null;this.src='https://placehold.co/800x500/1c2c41/e5a04b?text=Northern+Plains';" alt="Sunset Over River Basin">
+          <span>Four Relief Landforms (2,400 km Belt) →</span>
+        </a>
+      </div>
+
+      <div class="notes-grid">
+        <div class="note-card" id="plains-formation">
+          <div class="card-tag">Section A</div>
+          <h3><a href="#plains-formation" class="heading-anchor">Formation of the Northern Plains <span class="anchor-hash">#</span></a></h3>
+          <ol class="note-list">
+            <li>The Northern Plains were formed <strong>after the formation of the Himalayas</strong>.</li>
+            <li>A large depression developed in front of the Himalayan mountain system.</li>
+            <li>Rivers flowing from the Himalayas and Peninsular Plateau carried sediments into this depression.</li>
+            <li>These sediments were deposited over millions of years.</li>
+            <li>Gradually, the depression was filled with layers of <a href="https://en.wikipedia.org/wiki/Alluvium" target="_blank" rel="noopener noreferrer" class="subtopic-link"><strong>alluvial soil</strong> ↗</a>.</li>
+            <li>This process formed the Northern Plains.</li>
+          </ol>
+
+          <div id="plains-landforms" class="subtopic-item" style="margin-top:22px;">
+            <div class="card-tag">Section C</div>
+            <h3><a href="#plains-landforms" class="heading-anchor">Four Important Landforms <span class="anchor-hash">#</span></a> <button type="button" class="copy-link-btn" onclick="copyTopicLink('plains-landforms', 'Four Important Landforms (Northern Plains)')">Copy Link</button></h3>
+            <ul class="bullet-list">
+              <li id="bhabar" class="subtopic-item">
+                <a href="#bhabar" class="subtopic-link"><strong>Bhabar:</strong></a> Narrow belt of pebbles and rocks near the <a href="#shiwalik" class="subtopic-link">Shiwalik</a> foothills.
+                <button type="button" class="copy-link-btn" onclick="copyTopicLink('bhabar', 'Bhabar Landform')">Copy Link</button>
+                <a href="https://en.wikipedia.org/wiki/Bhabar" target="_blank" rel="noopener noreferrer" class="wiki-badge">Wiki ↗</a>
+              </li>
+              <li id="terai" class="subtopic-item">
+                <a href="#terai" class="subtopic-link"><strong>Terai:</strong></a> Marshy and wet region south of <a href="#bhabar" class="subtopic-link">Bhabar</a>.
+                <button type="button" class="copy-link-btn" onclick="copyTopicLink('terai', 'Terai Landform')">Copy Link</button>
+                <a href="https://en.wikipedia.org/wiki/Terai" target="_blank" rel="noopener noreferrer" class="wiki-badge">Wiki ↗</a>
+              </li>
+              <li id="bhangar" class="subtopic-item">
+                <a href="#bhangar" class="subtopic-link"><strong>Bhangar:</strong></a> Older alluvial soil, usually containing calcareous deposits called <a href="#kankar" id="kankar" class="subtopic-link"><strong>kankar</strong></a> <a href="https://en.wikipedia.org/wiki/Kankar" target="_blank" rel="noopener noreferrer" class="wiki-badge">Kankar ↗</a>.
+                <button type="button" class="copy-link-btn" onclick="copyTopicLink('bhangar', 'Bhangar Landform')">Copy Link</button>
+                <a href="https://en.wikipedia.org/wiki/Bhangar" target="_blank" rel="noopener noreferrer" class="wiki-badge">Wiki ↗</a>
+              </li>
+              <li id="khadar" class="subtopic-item">
+                <a href="#khadar" class="subtopic-link"><strong>Khadar:</strong></a> Newer alluvial soil, generally more fertile.
+                <button type="button" class="copy-link-btn" onclick="copyTopicLink('khadar', 'Khadar Landform')">Copy Link</button>
+                <a href="https://en.wikipedia.org/wiki/Khadar" target="_blank" rel="noopener noreferrer" class="wiki-badge">Wiki ↗</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="note-card" id="plains-features">
+          <div class="card-tag">Section B</div>
+          <h3><a href="#plains-features" class="heading-anchor">Main Features <span class="anchor-hash">#</span></a></h3>
+          <ol class="note-list">
+            <li>They are located south of the Himalayas.</li>
+            <li>They are formed mainly by the <a href="#river-indus" class="subtopic-link"><strong>Indus</strong></a>, <a href="#river-ganga" class="subtopic-link"><strong>Ganga</strong></a>, and <a href="#river-brahmaputra" class="subtopic-link"><strong>Brahmaputra</strong></a> river systems.</li>
+            <li>They extend approximately <strong>2,400 km</strong> from west to east.</li>
+            <li>They have very fertile <strong>alluvial soil</strong>.</li>
+            <li>They are suitable for agriculture.</li>
+            <li>They are among the most densely populated regions of India.</li>
+            <li><strong>Rice, wheat, sugarcane, and pulses</strong> are major crops.</li>
+            <li>They are divided into <a id="punjab-plains" href="#punjab-plains" class="subtopic-link"><strong>Punjab Plains</strong></a>, <a id="ganga-plains" href="#ganga-plains" class="subtopic-link"><strong>Ganga Plains</strong></a>, and <a id="brahmaputra-plains" href="#brahmaputra-plains" class="subtopic-link"><strong>Brahmaputra Plains</strong></a>.</li>
+            <li>The region contains four important relief features: <a href="#bhabar" class="subtopic-link">Bhabar</a>, <a href="#terai" class="subtopic-link">Terai</a>, <a href="#bhangar" class="subtopic-link">Bhangar</a>, and <a href="#khadar" class="subtopic-link">Khadar</a>.</li>
+            <li>The plains support extensive road and railway networks.</li>
+          </ol>
+
+          <p id="plains-minerals" class="subtopic-item" style="font-weight:700; color:var(--navy); margin:16px 0 8px;">
+            <a href="#plains-minerals" class="subtopic-link">Section D — Minerals &amp; Resources:</a>
+          </p>
+          <div class="pill-wrap">
+            <a id="min-p-sand" href="https://en.wikipedia.org/wiki/Sand" target="_blank" rel="noopener noreferrer" class="pill">Sand ↗</a>
+            <a id="min-p-gravel" href="https://en.wikipedia.org/wiki/Gravel" target="_blank" rel="noopener noreferrer" class="pill">Building Stones &amp; Gravel ↗</a>
+            <a id="min-p-alluvial" href="https://en.wikipedia.org/wiki/Alluvium" target="_blank" rel="noopener noreferrer" class="pill">Alluvial Deposits of Useful Materials ↗</a>
+          </div>
+          <div class="callout-box">
+            <strong>Note:</strong> The Northern Plains are among India's most important agricultural regions because of their fertile alluvial soil.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. THE INDIAN DESERT (THAR DESERT) -->
+  <section class="section" id="desert">
+    <div class="container">
+      <div class="section-heading">
+        <div class="eyebrow">Division 04</div>
+        <h2><a href="#desert" class="heading-anchor">4. The Indian Desert (Thar Desert) <span class="anchor-hash">#</span></a></h2>
+        <p>Located mainly in western Rajasthan, characterized by arid climate, shifting sand dunes, and sparse thorny vegetation.</p>
+        <div class="ext-ref-bar">
+          <a href="#directory" class="ext-link">↑ Topic Index</a>
+          <a href="#sand-dunes" class="ext-link">Sand Dunes ↓</a>
+          <a href="#river-luni" class="ext-link">Luni River ↓</a>
+          <a href="#indira-gandhi-canal" class="ext-link">Indira Gandhi Canal ↓</a>
+          <a href="https://en.wikipedia.org/wiki/Thar_Desert" target="_blank" rel="noopener noreferrer" class="ext-link">Wikipedia: Thar Desert ↗</a>
+        </div>
+      </div>
+
+      <div class="photo-trio">
+        <a href="#sand-dunes" class="photo-card">
+          <img src="https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=800&q=80" onerror="this.onerror=null;this.src='https://placehold.co/800x500/1c2c41/e5a04b?text=Thar+Sand+Dunes';" alt="Thar Desert Sand Dunes">
+          <span>Golden Sand Dunes of Western Rajasthan →</span>
+        </a>
+        <a href="#desert-features" class="photo-card">
+          <img src="https://images.unsplash.com/photo-1542401886-65d6c61db217?auto=format&fit=crop&w=800&q=80" onerror="this.onerror=null;this.src='https://placehold.co/800x500/1c2c41/e5a04b?text=Arid+Thar+Desert';" alt="Arid Desert Landscape">
+          <span>Arid Climate (&lt; 150 mm Annual Rainfall) →</span>
+        </a>
+        <a href="#desert-minerals" class="photo-card">
+          <img src="https://images.unsplash.com/photo-1473580044384-7ba9967e16a0?auto=format&fit=crop&w=800&q=80" onerror="this.onerror=null;this.src='https://placehold.co/800x500/1c2c41/e5a04b?text=Desert+Vegetation';" alt="Desert Shrubs and Dunes">
+          <span>Desert Vegetation &amp; Mineral Deposits →</span>
+        </a>
+      </div>
+
+      <div class="notes-grid">
+        <div class="note-card" id="desert-formation">
+          <div class="card-tag">Section A</div>
+          <h3><a href="#desert-formation" class="heading-anchor">Formation of the Thar Desert <span class="anchor-hash">#</span></a></h3>
+          <ol class="note-list">
+            <li>The Thar Desert developed over a long period due to <strong>dry climatic conditions</strong>.</li>
+            <li>Very low rainfall resulted in limited vegetation.</li>
+            <li><strong>Wind</strong> became an important agent of erosion and deposition.</li>
+            <li>Wind carried sand and deposited it in different areas.</li>
+            <li id="sand-dunes" class="subtopic-item">Over time, these deposits formed <a href="#sand-dunes" class="subtopic-link"><strong>sand dunes</strong></a> <a href="https://en.wikipedia.org/wiki/Dune" target="_blank" rel="noopener noreferrer" class="wiki-badge">Wiki ↗</a>.</li>
+            <li>Changes in climate and river systems also influenced the development of the desert.</li>
+          </ol>
+
+          <p id="desert-minerals" class="subtopic-item" style="font-weight:700; color:var(--navy); margin:20px 0 8px;">
+            <a href="#desert-minerals" class="subtopic-link">Section C — Minerals Found:</a>
+          </p>
+          <div class="pill-wrap">
+            <a id="min-t-gypsum" href="https://en.wikipedia.org/wiki/Gypsum" target="_blank" rel="noopener noreferrer" class="pill">Gypsum ↗</a>
+            <a id="min-t-limestone" href="https://en.wikipedia.org/wiki/Limestone" target="_blank" rel="noopener noreferrer" class="pill">Limestone ↗</a>
+            <a id="min-t-lignite" href="https://en.wikipedia.org/wiki/Lignite" target="_blank" rel="noopener noreferrer" class="pill">Lignite ↗</a>
+            <a id="min-t-phosphate" href="https://en.wikipedia.org/wiki/Phosphorite" target="_blank" rel="noopener noreferrer" class="pill">Rock phosphate ↗</a>
+            <a id="min-t-gas" href="https://en.wikipedia.org/wiki/Natural_gas" target="_blank" rel="noopener noreferrer" class="pill">Natural gas ↗</a>
+            <a id="min-t-petroleum" href="https://en.wikipedia.org/wiki/Petroleum" target="_blank" rel="noopener noreferrer" class="pill">Petroleum ↗</a>
+            <a id="min-t-salt" href="https://en.wikipedia.org/wiki/Salt" target="_blank" rel="noopener noreferrer" class="pill">Salt ↗</a>
+          </div>
+        </div>
+
+        <div class="note-card" id="desert-features">
+          <div class="card-tag">Section B</div>
+          <h3><a href="#desert-features" class="heading-anchor">Main Features <span class="anchor-hash">#</span></a></h3>
+          <ol class="note-list">
+            <li>The Indian Desert is located mainly in <strong>western Rajasthan</strong>.</li>
+            <li>It is also called the <strong>Thar Desert</strong>.</li>
+            <li>It receives very little rainfall, generally <strong>less than 150 mm</strong> in much of its western part.</li>
+            <li>It experiences extreme temperatures.</li>
+            <li><a href="#sand-dunes" class="subtopic-link"><strong>Sand dunes</strong></a> are a major physical feature.</li>
+            <li>Vegetation is sparse.</li>
+            <li>Thorny bushes, cactus, and small shrubs are commonly found.</li>
+            <li id="river-luni" class="subtopic-item">The <a href="#river-luni" class="subtopic-link"><strong>Luni</strong></a> <a href="https://en.wikipedia.org/wiki/Luni_River" target="_blank" rel="noopener noreferrer" class="wiki-badge">Wiki ↗</a> is an important river of this region.</li>
+            <li>Many streams disappear into the sand.</li>
+            <li><strong>Camel</strong> is an important domestic animal.</li>
+            <li id="indira-gandhi-canal" class="subtopic-item">The <a href="#indira-gandhi-canal" class="subtopic-link"><strong>Indra Gandhi Canal</strong></a> <a href="https://en.wikipedia.org/wiki/Indira_Gandhi_Canal" target="_blank" rel="noopener noreferrer" class="wiki-badge">Wiki ↗</a> provides irrigation to parts of the desert.</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. THE HINDU KUSH MOUNTAINS -->
+  <section class="section paper-bg" id="hindukush">
+    <div class="container">
+      <div class="section-heading">
+        <div class="eyebrow">Additional Reference</div>
+        <h2><a href="#hindukush" class="heading-anchor">The Hindu Kush Mountains <span class="anchor-hash">#</span></a></h2>
+        <p>A major mountain system of Central and South Asia shaping the geography of the northwestern Indian subcontinent.</p>
+        <div class="ext-ref-bar">
+          <a href="#directory" class="ext-link">↑ Topic Index</a>
+          <a href="https://en.wikipedia.org/wiki/Hindu_Kush" target="_blank" rel="noopener noreferrer" class="ext-link">Wikipedia: Hindu Kush ↗</a>
+        </div>
+      </div>
+
+      <div class="callout-box" id="hindukush-note" style="margin-top:0; margin-bottom:32px;">
+        <strong><a href="#hindukush-note" class="subtopic-link">Important Note:</a></strong> The Hindu Kush is a mountain system in Central and South Asia, mainly in Afghanistan and Pakistan. It is <strong>not</strong> one of India's six official NCERT physical divisions, but it is important to the geography of the northwestern Indian subcontinent.
+      </div>
+
+      <div class="photo-trio">
+        <a href="#hindukush-formation" class="photo-card">
+          <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=800&q=80" onerror="this.onerror=null;this.src='https://placehold.co/800x500/1c2c41/e5a04b?text=Hindu+Kush+Peaks';" alt="Hindu Kush High Peaks">
+          <span>Young Folded Mountain Range →</span>
+        </a>
+        <a href="#hindukush-features" class="photo-card">
+          <img src="https://images.unsplash.com/photo-1454496522488-7a8e488e8606?auto=format&fit=crop&w=800&q=80" onerror="this.onerror=null;this.src='https://placehold.co/800x500/1c2c41/e5a04b?text=Central+Asian+System';" alt="Central Asian Mountain System">
+          <span>Central &amp; South Asian Mountain System →</span>
+        </a>
+        <a href="#hindukush-note" class="photo-card">
+          <img src="https://images.unsplash.com/photo-1483728642387-6c3bdd6c93e5?auto=format&fit=crop&w=800&q=80" onerror="this.onerror=null;this.src='https://placehold.co/800x500/1c2c41/e5a04b?text=Northwestern+Boundary';" alt="Snowy Mountain Ridges">
+          <span>Northwestern Subcontinent Boundary →</span>
+        </a>
+      </div>
+
+      <div class="notes-grid">
+        <div class="note-card" id="hindukush-formation">
+          <div class="card-tag">Section A</div>
+          <h3><a href="#hindukush-formation" class="heading-anchor">Formation <span class="anchor-hash">#</span></a></h3>
+          <ol class="note-list">
+            <li>The Hindu Kush is a <strong>young mountain system</strong> in geological terms.</li>
+            <li>It developed due to tectonic movements associated with the collision of the <strong>Indian and Eurasian plates</strong>.</li>
+            <li>The collision caused rocks to fold, fault, and rise.</li>
+            <li>The mountains continued developing over millions of years.</li>
+            <li>They contain <strong>metamorphic and igneous rocks</strong>.</li>
+          </ol>
+        </div>
+
+        <div class="note-card" id="hindukush-features">
+          <div class="card-tag">Section B</div>
+          <h3><a href="#hindukush-features" class="heading-anchor">Main Features <span class="anchor-hash">#</span></a> <button type="button" class="copy-link-btn" onclick="copyTopicLink('hindukush-features', 'Hindu Kush Main Features')">Copy Link</button></h3>
+          <ol class="note-list">
+            <li>The Hindu Kush is located mainly in <strong>Afghanistan and Pakistan</strong>.</li>
+            <li>It forms part of the larger mountain system of <strong>Central Asia</strong>.</li>
+            <li>It lies northwest of the Indian subcontinent and acts as a major geographic barrier.</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXHIBITION QR CODE GENERATOR SECTION -->
+  <section class="exhibition-qr-section" id="exhibition-qr">
+    <div class="container qr-layout">
+      <div class="qr-copy">
+        <div class="qr-kicker">Exhibition Display Tool</div>
+        <h2>Generate Topic &amp; Subtopic QR Codes</h2>
+        <p>
+          Create separate printable QR codes for every chart or 3D model on your exhibition table. When parents scan a topic QR code (such as <strong>Lesser Himalayas</strong> or <strong>Shiwalik</strong>), their phone opens directly to that exact subtopic with a highlighted spotlight banner.
+        </p>
+        <ul class="qr-steps">
+          <li><strong>Step 1:</strong> Paste your hosted website link (e.g., GitHub Pages or Netlify URL) in the box on the right.</li>
+          <li><strong>Step 2:</strong> Choose any Topic or Subtopic from the dropdown list.</li>
+          <li><strong>Step 3:</strong> Click <strong>Download QR PNG</strong> to print and place next to each exhibition model, or click <strong>Copy Hyperlink</strong>.</li>
+        </ul>
+      </div>
+
+      <div class="qr-panel">
+        <div class="qr-controls">
+          <div>
+            <label for="qrTopicSelect">1. Select Topic / Subtopic</label>
+            <select id="qrTopicSelect" onchange="updateExhibitionQR()">
+              <option value="">Main Website (Full Page Overview)</option>
+              <optgroup label="1. The Himalayas">
+                <option value="himalayas">1. The Himalayas (Full Division)</option>
+                <option value="himalayas-formation">1A. Formation of the Himalayas</option>
+                <option value="himalayas-divisions">1B. Three Main Divisions</option>
+                <option value="himadri">1B-1. Himadri (Greater Himalayas)</option>
+                <option value="himachal">1B-2. Himachal (Lesser Himalayas)</option>
+                <option value="shiwalik">1B-3. Shiwalik (Outer Himalayas)</option>
+                <option value="himalayas-rivers">1C. Rivers Originating in Himalayas</option>
+                <option value="himalayas-cities">1D. Famous Himalayan Cities</option>
+                <option value="himalayas-minerals">1E. Himalayan Minerals</option>
+              </optgroup>
+              <optgroup label="2. The Deccan Plateau">
+                <option value="deccan">2. The Deccan Plateau (Full Division)</option>
+                <option value="deccan-formation">2A. Formation of Deccan Plateau</option>
+                <option value="deccan-traps">2A. Deccan Traps &amp; Black Soil</option>
+                <option value="deccan-features">2B. Main Features &amp; Ghats</option>
+                <option value="western-ghats">2B. Western Ghats</option>
+                <option value="eastern-ghats">2B. Eastern Ghats</option>
+                <option value="deccan-minerals">2C. Deccan Plateau Minerals</option>
+              </optgroup>
+              <optgroup label="3. The Northern Plains">
+                <option value="plains">3. The Northern Plains (Full Division)</option>
+                <option value="plains-formation">3A. Formation of Northern Plains</option>
+                <option value="plains-features">3B. Main Features (2,400 km)</option>
+                <option value="plains-landforms">3C. Four Important Landforms</option>
+                <option value="bhabar">3C-1. Bhabar Landform</option>
+                <option value="terai">3C-2. Terai Landform</option>
+                <option value="bhangar">3C-3. Bhangar Landform</option>
+                <option value="khadar">3C-4. Khadar Landform</option>
+                <option value="plains-minerals">3D. Plains Minerals &amp; Resources</option>
+              </optgroup>
+              <optgroup label="4. The Indian Desert (Thar)">
+                <option value="desert">4. The Thar Desert (Full Division)</option>
+                <option value="desert-formation">4A. Formation of Thar Desert</option>
+                <option value="desert-features">4B. Main Features &amp; Luni River</option>
+                <option value="desert-minerals">4C. Thar Desert Minerals</option>
+              </optgroup>
+              <optgroup label="5. The Hindu Kush Mountains">
+                <option value="hindukush">5. Hindu Kush Mountains (Full Section)</option>
+                <option value="hindukush-note">5. Important Geographic Note</option>
+                <option value="hindukush-formation">5A. Formation of Hindu Kush</option>
+                <option value="hindukush-features">5B. Main Features of Hindu Kush</option>
+              </optgroup>
+            </select>
+          </div>
+          <div>
+            <label for="qrBaseUrlInput">2. Your Hosted Website URL</label>
+            <input type="url" id="qrBaseUrlInput" placeholder="https://your-site.netlify.app/" oninput="updateExhibitionQR()">
+          </div>
+        </div>
+
+        <div class="qr-frame">
+          <div id="topicQrBox"></div>
+          <div class="qr-scanline"></div>
+        </div>
+
+        <div class="qr-caption" id="qrTopicLabel">Main Website Overview</div>
+        <div class="qr-url-preview" id="qrGeneratedUrl">https://example.com/</div>
+
+        <div class="qr-btn-row">
+          <button type="button" class="qr-action-btn" onclick="copyGeneratedQrUrl()">Copy Hyperlink</button>
+          <button type="button" class="qr-action-btn secondary" onclick="downloadQrPng()">Download QR PNG</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer id="references">
+    <div class="container">
+      <div class="footer-main">
+        <div class="footer-brand">
+          <h2>INDIA <span>GEOGRAPHY</span></h2>
+          <p>Interactive Geography Exhibition Guide covering The Himalayas, The Deccan Plateau, The Northern Plains, The Thar Desert, and The Hindu Kush Mountains.</p>
+        </div>
+        <div class="footer-links">
+          <h3>Major Divisions</h3>
+          <a href="#himalayas">1. The Himalayas</a>
+          <a href="#deccan">2. The Deccan Plateau</a>
+          <a href="#plains">3. The Northern Plains</a>
+          <a href="#desert">4. The Thar Desert</a>
+          <a href="#hindukush">5. Hindu Kush Mountains</a>
+        </div>
+        <div class="footer-links">
+          <h3>Quick Subtopics</h3>
+          <a href="#himadri">Himadri (Greater Himalayas)</a>
+          <a href="#himachal">Himachal (Lesser Himalayas)</a>
+          <a href="#shiwalik">Shiwalik (Outer Himalayas)</a>
+          <a href="#deccan-traps">Deccan Traps &amp; Black Soil</a>
+          <a href="#bhabar">Bhabar, Terai, Bhangar &amp; Khadar</a>
+          <a href="#river-luni">Thar Desert &amp; Luni River</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>Geography Exhibition Project</span>
+        <a href="#directory" style="color:var(--saffron); font-weight:700;">↑ Back to Complete Topic Index</a>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-top" id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">↑</button>
+  <div class="copy-toast" id="copyToast" role="status">Link copied!</div>
+
+  <script>
+    const backTop = document.getElementById('backTop');
+    window.addEventListener('scroll', () => {
+      backTop.classList.toggle('visible', window.scrollY > 400);
+    });
+
+    // Human-readable titles for parent QR scan spotlight banner
+    const topicNames = {
+      'himalayas': '1. The Himalayas',
+      'himalayas-formation': '1A. Formation of the Himalayas',
+      'himalayas-divisions': '1B. Three Main Divisions of the Himalayas',
+      'himadri': 'Himadri (Greater Himalayas)',
+      'himachal': 'Himachal (Lesser Himalayas)',
+      'shiwalik': 'Shiwalik (Outer Himalayas)',
+      'pir-panjal': 'Pir Panjal Range (Lesser Himalayas)',
+      'dhauladhar': 'Dhauladhar Range (Lesser Himalayas)',
+      'duns': 'Duns (Longitudinal Valleys of Shiwalik)',
+      'himalayas-rivers': '1C. Rivers Originating in the Himalayas',
+      'himalayas-cities': '1D. Famous Cities Near the Himalayas',
+      'himalayas-minerals': '1E. Himalayan Minerals',
+      'deccan': '2. The Deccan Plateau',
+      'deccan-formation': '2A. Formation of the Deccan Plateau',
+      'deccan-traps': 'Deccan Traps & Basalt Black Soil',
+      'deccan-features': '2B. Deccan Plateau Features & Ghats',
+      'western-ghats': 'Western Ghats',
+      'eastern-ghats': 'Eastern Ghats',
+      'deccan-minerals': '2C. Deccan Plateau Minerals',
+      'plains': '3. The Northern Plains',
+      'plains-formation': '3A. Formation of the Northern Plains',
+      'plains-features': '3B. Main Features of the Northern Plains',
+      'plains-landforms': '3C. Four Important Landforms',
+      'bhabar': 'Bhabar (Northern Plains Landform)',
+      'terai': 'Terai (Northern Plains Landform)',
+      'bhangar': 'Bhangar (Older Alluvial Soil & Kankar)',
+      'khadar': 'Khadar (Newer Fertile Alluvial Soil)',
+      'plains-minerals': '3D. Northern Plains Minerals & Resources',
+      'desert': '4. The Indian Desert (Thar Desert)',
+      'desert-formation': '4A. Formation of the Thar Desert',
+      'desert-features': '4B. Thar Desert Main Features',
+      'desert-minerals': '4C. Thar Desert Minerals',
+      'hindukush': '5. The Hindu Kush Mountains',
+      'hindukush-note': 'Hindu Kush — Important Geographic Note',
+      'hindukush-formation': '5A. Formation of the Hindu Kush',
+      'hindukush-features': '5B. Main Features of the Hindu Kush'
+    };
+
+    let activeSpotlightEl = null;
+
+    function handleHashSpotlight() {
+      const hash = window.location.hash.replace('#', '');
+      if (activeSpotlightEl) {
+        activeSpotlightEl.classList.remove('qr-spotlight');
+        activeSpotlightEl = null;
+      }
+
+      const banner = document.getElementById('scanBanner');
+      const bannerTitle = document.getElementById('scanBannerTitle');
+
+      if (!hash || hash === 'top' || hash === 'directory' || hash === 'exhibition-qr') {
+        banner.classList.remove('active');
+        return;
+      }
+
+      const targetEl = document.getElementById(hash);
+      if (targetEl) {
+        activeSpotlightEl = targetEl;
+        targetEl.classList.add('qr-spotlight');
+        const readableTitle = topicNames[hash] || targetEl.textContent.trim().slice(0, 55);
+        bannerTitle.textContent = readableTitle;
+        banner.classList.add('active');
+      }
+    }
+
+    function dismissScanBanner() {
+      document.getElementById('scanBanner').classList.remove('active');
+      if (activeSpotlightEl) {
+        activeSpotlightEl.classList.remove('qr-spotlight');
+      }
+    }
+
+    window.addEventListener('hashchange', handleHashSpotlight);
+
+    // Copy helper using execCommand fallback for iframe compatibility
+    function copyTextFallback(text, message) {
+      const tempInput = document.createElement('input');
+      tempInput.value = text;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        showToast(message);
+      } catch (err) {
+        showToast('URL: ' + text);
+      }
+      document.body.removeChild(tempInput);
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('copyToast');
+      toast.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => toast.classList.remove('show'), 2800);
+    }
+
+    function getCleanBaseUrl() {
+      const inputVal = document.getElementById('qrBaseUrlInput').value.trim();
+      if (inputVal) {
+        return inputVal.split('#')[0];
+      }
+      const loc = window.location.href.split('#')[0];
+      return loc.startsWith('http') ? loc : 'https://india-geography-exhibition.netlify.app/';
+    }
+
+    function copyTopicLink(anchorId, label) {
+      const fullUrl = getCleanBaseUrl() + '#' + anchorId;
+      copyTextFallback(fullUrl, 'Copied QR Link for ' + label + '!');
+      // Also sync the QR generator dropdown to this topic
+      const select = document.getElementById('qrTopicSelect');
+      if ([...select.options].some(o => o.value === anchorId)) {
+        select.value = anchorId;
+        updateExhibitionQR();
+      }
+    }
+
+    function updateExhibitionQR() {
+      const select = document.getElementById('qrTopicSelect');
+      const anchor = select.value;
+      const labelText = select.options[select.selectedIndex].text;
+      const baseUrl = getCleanBaseUrl();
+      const finalUrl = anchor ? `${baseUrl}#${anchor}` : baseUrl;
+
+      document.getElementById('qrTopicLabel').textContent = labelText;
+      document.getElementById('qrGeneratedUrl').textContent = finalUrl;
+
+      const qrBox = document.getElementById('topicQrBox');
+      qrBox.innerHTML = '';
+
+      if (typeof QRCode !== 'undefined') {
+        new QRCode(qrBox, {
+          text: finalUrl,
+          width: 200,
+          height: 200,
+          colorDark: '#101b2b',
+          colorLight: '#ffffff',
+          correctLevel: QRCode.CorrectLevel.H
+        });
+      } else {
+        qrBox.innerHTML = '<div style="padding:20px;font-size:.8rem;color:#702d24;font-weight:700;">QR Preview Ready when Online</div>';
+      }
+    }
+
+    function copyGeneratedQrUrl() {
+      const url = document.getElementById('qrGeneratedUrl').textContent;
+      copyTextFallback(url, 'Copied: ' + url);
+    }
+
+    function downloadQrPng() {
+      const qrBox = document.getElementById('topicQrBox');
+      const canvas = qrBox.querySelector('canvas');
+      const img = qrBox.querySelector('img');
+      const anchor = document.getElementById('qrTopicSelect').value || 'main-website';
+      const dataUrl = canvas ? canvas.toDataURL('image/png') : (img ? img.src : '');
+      if (!dataUrl) {
+        showToast('QR image not ready yet.');
+        return;
+      }
+      const link = document.createElement('a');
+      link.download = `qr-${anchor}.png`;
+      link.href = dataUrl;
+      link.click();
+      showToast(`Downloaded qr-${anchor}.png`);
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      const baseInput = document.getElementById('qrBaseUrlInput');
+      const currentLoc = window.location.href.split('#')[0];
+      if (currentLoc.startsWith('http')) {
+        baseInput.value = currentLoc;
+      }
+      updateExhibitionQR();
+      handleHashSpotlight();
+    });
+  </script>
+</body>
+</html>
